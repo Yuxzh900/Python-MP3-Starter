@@ -20,9 +20,9 @@ music_list = [
 
 ]
 
-def music ():
+def musicplayer():
     print()
     pygame.mixer.music.load()
 
 
-music()
+musicplayer()
