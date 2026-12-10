@@ -13,16 +13,16 @@
 #Add tkinter GUI
 
 import pygame
+pygame.init()
 
 music_list = [
     {}
-
-
 ]
 
 def musicplayer():
-    print()
-    pygame.mixer.music.load()
-
-
+    print("Start")
+    pygame.mixer.music.load("ThroughPatchesofViolet.mp3")
+    pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
+    pygame.mixer.music.set_volume(0.30)
+    pygame.event.wait()
 musicplayer()
