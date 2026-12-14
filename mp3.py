@@ -15,7 +15,7 @@
 import pygame
 pygame.init()
 
-music_list = [
+musiclist = [
     {
         'name': "ThroughPatchesofViolet.mp3",
         'art': ""
@@ -30,15 +30,12 @@ music_list = [
     },
 ]
 
+song=1
+print(musiclist[song]["name"])
+
 def musicplayer():
-    song = input("Type 1-3 to play music")
-    if song == 1:
-        songname = "ThroughPatchesofViolet.mp3"
-    if song == 2:
-        songname = "GoneAngels.mp3"
-    if song == 3:
-        songname = "Compass.mp3"
-    pygame.mixer.music.load(songname)
+    song = int(input("Type 1-3 to play music"))
+    pygame.mixer.music.load(musiclist[song]["name"])
     pygame.mixer.music.set_volume(0.30)
     pygame.mixer.music.play(loops=0)
     while pygame.mixer.music.get_busy():
