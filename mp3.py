@@ -12,13 +12,15 @@
 #Make new file copy code over
 #Add tkinter GUI
 
+from PIL import Image
+import climage
 import pygame
 pygame.init()
 
 musiclist = [
     {
         'name': "ThroughPatchesofViolet.mp3",
-        'art': ""
+        'art': "TPOV.webp"
     },
     {
         'name': "GoneAngels.mp3",
@@ -30,8 +32,7 @@ musiclist = [
     },
 ]
 
-song=1
-print(musiclist[song]["name"])
+
 
 def musicplayer():
     song = int(input("Type 1-3 to play music"))
@@ -41,4 +42,4 @@ def musicplayer():
     while pygame.mixer.music.get_busy():
         pygame.time.Clock().tick(10)
     print("Song Complete!")
-musicplayer()
+#musicplayer()
