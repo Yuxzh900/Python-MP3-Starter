@@ -13,7 +13,11 @@
 #Add tkinter GUI
 
 from PIL import Image
-import climage
+# with Image.open("TPOV.webp") as im:
+#     im.rotate(45).show()
+
+
+
 import pygame
 pygame.init()
 
@@ -35,11 +39,17 @@ musiclist = [
 
 
 def musicplayer():
-    song = int(input("Type 1-3 to play music"))
-    pygame.mixer.music.load(musiclist[song]["name"])
-    pygame.mixer.music.set_volume(0.30)
-    pygame.mixer.music.play(loops=0)
-    while pygame.mixer.music.get_busy():
-        pygame.time.Clock().tick(10)
-    print("Song Complete!")
-#musicplayer()
+    while True:
+        song = int(input("Type 1-3 to play music"))
+        pygame.mixer.music.load(musiclist[song]["name"])
+        pygame.mixer.music.set_volume(0.30)
+        pygame.mixer.music.play(loops=0)
+        act=input("action")
+        if act == "pause":
+            pygame.mixer.music.pause()
+        if act == "play":
+            pygame.mixer.music.unpause()
+        while pygame.mixer.music.get_busy():
+            pygame.time.Clock().tick(10)
+        print("Song Complete!")
+musicplayer()
