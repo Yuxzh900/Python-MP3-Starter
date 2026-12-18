@@ -11,10 +11,10 @@
 #EXTENSION
 #Make new file copy code over
 #Add tkinter GUI
-song=int(1)
-from PIL import Image
-with Image.open([song]["art"]) as im:
-    im.show()
+# song=1
+# from PIL import Image
+# with Image.open([song]["art"]) as im:
+#     im.show()
 
 
 
@@ -42,16 +42,27 @@ def musicplayer():
     while True:
         song = int(input("Type 1-3 to play music"))
         pygame.mixer.music.load(musiclist[song]["name"])
-        with Image.open("TPOV.webp") as im:
-            im.show()
+        # with Image.open("TPOV.webp") as im:
+        #     im.show()
         pygame.mixer.music.set_volume(0.30)
         pygame.mixer.music.play(loops=0)
         act=input("action")
         if act == "pause":
             pygame.mixer.music.pause()
-        if act == "play":
+        if act == "unpause":
             pygame.mixer.music.unpause()
+        if act == "rewind":
+            pygame.mixer.music.rewind()
+        if act == "stop":
+            pygame.mixer.music.stop()
+        if act == "skip":
+            pygame.mixer.music.stop()
+            if song > 1:
+                song = 0
+            else:
+                song+=1
+            pygame.mixer.music.play(loops=0)
         while pygame.mixer.music.get_busy():
             pygame.time.Clock().tick(10)
         print("Song Complete!")
-#musicplayer()
+musicplayer()
